@@ -1,0 +1,53 @@
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 40px;
+  gap: 20px;
+}
+
+.create-post-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  gap: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+input {
+  padding-left: 20px;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+textarea {
+  padding-left: 20px;
+  padding-top: 10px;
+  font-size: 18px;
+  flex-grow: 1;
+  resize: none;
+}
+
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+input,
+textarea {
+  border: none;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}

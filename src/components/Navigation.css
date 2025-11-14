@@ -1,0 +1,11 @@
+.link {
+  color: inherit;
+}
+
+.navigation-container {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding-inline: 12px;
+  padding-block: 8px;
+}
