@@ -1,73 +1,49 @@
-# React + TypeScript + Vite
+# Social Feed UI Prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+以 React + TypeScript 製作的社群動態網站前端原型，練習把首頁動態、發文、貼文詳情、留言、個人帳戶與其他使用者頁面組成一致的多頁體驗。
 
-Currently, two official plugins are available:
+## 專案範圍
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+這是一個純前端 UI prototype。資料與登入狀態目前為靜態展示，用來驗證元件拆分、路由、互動狀態與響應式版面；尚未串接正式 API 或資料庫。
 
-## React Compiler
+## 已完成頁面與互動
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 動態牆與可重用的貼文卡片
+- 建立貼文頁面
+- 貼文詳情與留言輸入區
+- 個人帳戶頁面與登入狀態切換
+- 其他使用者個人頁面與追蹤按鈕狀態
+- 共用導覽、按鈕與留言元件
+- React Router 動態路由（`/post/:id`、`/user/:id`）
 
-## Expanding the ESLint configuration
+## 技術棧
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+React 19 · TypeScript · Vite · React Router · Heroicons · 原生 CSS
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 本地開發
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+建置與檢查：
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run lint
 ```
+
+## 專案結構
+
+```text
+src/
+├── components/  # Navigation, PostCard, CommentCard, Button
+├── pages/       # Home, CreatePost, Post, Account, UserProfile
+├── App.tsx      # Route definitions
+└── main.tsx     # Application bootstrap
+```
+
+## 若要產品化
+
+下一步可加入正式身分驗證、貼文與留言 API、圖片上傳、分頁載入、錯誤處理與自動化測試。README 明確標示目前範圍，避免把靜態原型誤認為已完成的全端產品。
